@@ -61,7 +61,7 @@ This lists major projects, but each has a few alternatives listed in sections be
 
 Generally these include a panel you type into and, can read and edit your notebook.
 
-- [<img src="https://raw.githubusercontent.com/jupyter/design/main/logos/Favicon/favicon.svg" height="14" alt="Project Jupyter"> Jupyter AI](https://github.com/jupyterlab/jupyter-ai) 🟢 - The official extension from the JupyterLab team. Version 3 connects Claude, Codex, GitHub Copilot, Goose, Kilo, Kiro, Mistral Vibe and OpenCode through the [Agent Client Protocol](https://agentclientprotocol.com). It asks permission before writing files or running commands, and several people can share one chat.
+- [<img src="https://raw.githubusercontent.com/jupyter/design/main/logos/Favicon/favicon.svg" height="14" alt="Project Jupyter"> Jupyter AI](https://github.com/jupyterlab/jupyter-ai) 🟢 - The official extension from the JupyterLab team. Version 3 connects Claude, Codex, GitHub Copilot, Goose, Kilo, Kiro, Mistral Vibe, OpenCode and Pi through the [Agent Client Protocol](https://agentclientprotocol.com). Every agent except Pi asks permission before it writes files or runs commands, and several people can share one chat. For an agent in a terminal, the `jupyter-ai-core` package installs only JupyterLab, the Jupyter MCP server, JupyterLab commands for agents and an extension that reloads an open file when the agent changes it on disk.
 - [<img src="https://raw.githubusercontent.com/jupyter/design/main/logos/Favicon/favicon.svg" height="14" alt="Project Jupyter"> Jupyter AI Lite](https://github.com/jupyterlab/jupyter-ai-lite) 🟢 - Jupyter AI's Jupyternaut persona running in the browser, with chat and completion in JupyterLab, Notebook 7 and JupyterLite, so it works on a static site with no server. Version 0.21.0 renamed the `jupyterlite-ai` package to `jupyter-ai-lite` and split out `jupyter-ai-agent-lite`, the building blocks for writing another in-browser persona. [Try it in the browser](https://jupyterlab.github.io/jupyter-ai-lite/lab/index.html).
 - [Notebook Intelligence](https://github.com/plmbr/notebook-intelligence) 🟢 - Chat, inline edit, autocomplete, an agent that operates the notebook, and Chatbook, a kernel where a cell can be an English prompt that generates code and runs it in a kernel you choose. Models come from GitHub Copilot, any OpenAI or LiteLLM compatible endpoint, local Ollama models, or the Claude Code CLI. GPL-3.0, so check your distribution rules before bundling it.
 - [Mito AI](https://github.com/mito-ds/mito) 🟡 - Context aware chat, error debugging and an agent, installed together with the Mito spreadsheet. It is the most starred entry after Jupyter AI. The licence is mixed, so read `LICENSE` before deploying it.
@@ -194,7 +194,7 @@ Built for one scientific field, one classroom or one vendor platform.
 
 ## Building blocks
 
-Plugins and libraries to build on. Few of them do anything on their own, and Jupyter AI v3 is assembled from them: installing `jupyter-ai` installs nine of the packages below, and its extras install six more. Every AI package in [jupyter-ai-contrib](https://github.com/jupyter-ai-contrib) is listed somewhere in this file, most of them here.
+Plugins and libraries to build on. Few of them do anything on their own, and Jupyter AI v3 is assembled from them: installing `jupyter-ai` installs 13 of the packages below, and its extras install six more. Every AI package in [jupyter-ai-contrib](https://github.com/jupyter-ai-contrib) is listed somewhere in this file, most of them here.
 
 ### Jupyter AI plugins
 
@@ -206,7 +206,7 @@ Plugins and libraries to build on. Few of them do anything on their own, and Jup
 - [🪐 jupyter-ai-claude-code](https://github.com/jupyter-ai-contrib/jupyter-ai-claude-code) 🟡 - Jupyter AI persona that runs Claude Code.
 - [🪐 jupyter-ai-personas](https://github.com/jupyter-ai-contrib/jupyter-ai-personas) ⚪ - Example personas for Jupyter AI v2, kept for reference.
 - [🪐 jupyter-ai-chat-commands](https://github.com/jupyter-ai-contrib/jupyter-ai-chat-commands) ⚪ - Slash commands in the chat input.
-- [🪐 jupyter-ai-tools](https://github.com/jupyter-ai-contrib/jupyter-ai-tools) 🟢 - Tool implementations for agents working on notebooks and files.
+- [🪐 jupyter-ai-tools](https://github.com/jupyter-ai-contrib/jupyter-ai-tools) 🟢 - Tool implementations for agents working on notebooks and files. Without real-time collaboration, they also edit and run a notebook that is not open in a browser, and save the outputs to the file.
 - [🪐 jupyter-ai-magic-commands](https://github.com/jupyter-ai-contrib/jupyter-ai-magic-commands) 🟢 - The v3 replacement for `jupyter-ai-magics`, built on LiteLLM.
 - [jupyter-ai-manager](https://github.com/brichet/jupyter-ai-manager) 🟢 - Panel that installs Jupyter AI packages, such as Jupyternaut and the ACP client, and the npm or pip packages that connect agents such as Claude Code and Codex over ACP. A new agent appears in the chat without a server restart, and the panel installs from source until a release is published.
 - [🪐 jupyter-ai-demos](https://github.com/jupyter-ai-contrib/jupyter-ai-demos) ⚪ - Notebooks and custom personas demonstrating what Jupyter AI v3 can do. Read the personas before writing your own.
